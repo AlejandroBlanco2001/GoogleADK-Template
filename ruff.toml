@@ -1,0 +1,109 @@
+line-length = 80
+indent-width = 4
+target-version = "py312"
+
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[lint]
+select = [
+    # isort
+    "I",
+    # pyflakes
+    "F",
+    # pycodestyle
+    "E",
+    "W",
+    # pep8-naming
+    "N",
+    # flake8-bugbear
+    "B",
+    # flake8-builtins
+    "A",
+    # flake8-commas (trailing commas)
+    "COM",
+    # flake8-comprehensions
+    "C4",
+    # flake8-no-pep420
+    "INP",
+    # flake8-pie
+    "PIE",
+    # flake8-return
+    "RET",
+    # flake8-simplify
+    "SIM",
+    # flake8-type-checking
+    "TCH",
+    # flake8-unused-arguments
+    "ARG",
+    # pylint
+    "PL",
+    # refurb
+    "FURB",
+    # ruff-specific
+    "RUF",
+    # pyupgrade
+    "UP",
+    # redundant type casts / annotations
+    "PYI",
+    # perflint
+    "PERF",
+]
+
+ignore = [
+    # allow assert statements (common in tests)
+    "S101",
+    # allow TODO comments
+    "FIX002",
+    "TD002",
+    "TD003",
+    # handled by formatter
+    "COM812",
+    "ISC001",
+]
+
+# Avoid fixing these automatically to prevent unintended removals
+unfixable = [
+    # unused imports — require manual review
+    "F401",
+    # unused variables
+    "F841",
+]
+
+[lint.flake8-bugbear]
+# Enforce immutable default arguments (no mutable defaults like [], {}, set())
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Header",
+    "fastapi.Cookie",
+    "fastapi.Body",
+    "fastapi.Path",
+]
+
+[lint.isort]
+known-first-party = ["app", "src"]
+force-sort-within-sections = true
+split-on-trailing-comma = true
+
+[lint.pylint]
+max-args = 8
+max-branches = 12
+max-returns = 6
+max-statements = 50
+
+[lint.per-file-ignores]
+"tests/**/*.py" = [
+    # allow unused arguments in test fixtures
+    "ARG001",
+    # allow magic values in tests
+    "PLR2004",
+]
+"**/__init__.py" = [
+    # allow star imports and unused names in __init__ files
+    "F401",
+    "F403",
+]

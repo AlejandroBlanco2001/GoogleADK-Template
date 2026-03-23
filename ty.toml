@@ -1,0 +1,61 @@
+[environment]
+python = "./.venv"
+python-version = "3.13"
+python-platform = "all"
+
+[terminal]
+error-on-warning = true
+output-format = "full"
+
+[analysis]
+respect-type-ignore-comments = true
+
+[src]
+include = ["src", "app", "main.py"]
+exclude = [
+    "**/__pycache__",
+    "**/.venv",
+    "**/dist",
+    "**/build",
+    "**/*.pyi",
+]
+
+[rules]
+# Treat every rule as an error by default — opt down where needed.
+all = "error"
+
+# Downgrade rules that are overly noisy before stubs or third-party
+# types are fully in place.
+possibly-unresolved-reference = "warn"
+possibly-missing-attribute = "warn"
+
+# Explicitly kept as errors (already implied by `all = "error"`,
+# listed here for documentation purposes).
+possibly-missing-import = "error"
+index-out-of-bounds = "error"
+division-by-zero = "error"
+redundant-cast = "error"
+invalid-return-type = "error"
+invalid-argument-type = "error"
+missing-argument = "error"
+too-many-positional-arguments = "error"
+unknown-argument = "error"
+invalid-assignment = "error"
+unsupported-operator = "error"
+call-non-callable = "error"
+unused-ignore-comment = "warn"
+
+# Downgrade rules that only matter when type stubs are complete.
+unresolved-import = "warn"
+
+[[overrides]]
+include = ["tests/**", "**/test_*.py", "**/*_test.py"]
+
+[overrides.rules]
+# Relax strict rules inside test files.
+possibly-unresolved-reference = "warn"
+possibly-missing-attribute = "warn"
+redundant-cast = "warn"
+unknown-argument = "warn"
+too-many-positional-arguments = "ignore"
+unused-ignore-comment = "ignore"
