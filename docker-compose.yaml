@@ -1,0 +1,26 @@
+services:
+  agent-database:
+    image: postgres:16-alpine
+    environment:
+      - .env
+    ports:
+      - 5432:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+    restart: unless-stopped
+    volumes:
+      - agent-database-data:/var/lib/postgresql/data
+
+  agent-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - .env
+    ports:
+      - 8000:8000
+    restart: unless-stopped
+
+volumes:
+  agent-database-data:
+    driver: local
