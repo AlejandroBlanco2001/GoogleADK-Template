@@ -13,6 +13,12 @@ app = get_fast_api_app(
     web=settings.is_web_allowed,
 )
 
+if settings.is_production:
+    _DOC_PATHS = {"/docs", "/redoc", "/openapi.json"}
+    app.routes[:] = [
+        r for r in app.routes if getattr(r, "path", None) not in _DOC_PATHS
+    ]
+
 if __name__ == "__main__":
     import uvicorn
 
