@@ -13,3 +13,9 @@ class Settings(BaseSettings):
     is_production: bool = Field(
         description="Whether the server is running in production", default=False
     )
+    is_google_cloud_trace_enabled: bool = Field(
+        description="Whether to enable Google Cloud Trace", default=False
+    )
+    google_cloud_project: str | None = Field(
+        description="The Google Cloud project to use for tracing", default=None
+    )

@@ -11,6 +11,7 @@ settings = Settings()
 app = get_fast_api_app(
     agents_dir=AGENT_DIR,
     web=settings.is_web_allowed,
+    trace_to_cloud=settings.is_google_cloud_trace_enabled,
 )
 
 if settings.is_production:
